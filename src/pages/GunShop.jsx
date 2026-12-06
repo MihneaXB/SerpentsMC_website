@@ -15,7 +15,7 @@ const PRODUCTS = [
     { id: 'p3', cat: 'arme', label: 'Cutit Pumnal', price: 10000, license: false, src: '/shop/pistol-airsoft.jpg' },
     { id: 'p4', cat: 'arme', label: 'Maceta', price: 10000, license: false, src: '/shop/macheta.png' },
     { id: 'p5', cat: 'arme', label: 'Toporisca', price: 10000, license: false, src: '/shop/luneta.jpg' },
-    { id: 'p6', cat: 'arme', label: 'Topor de lupta', price: 10000, license: false, src: '/shop/toc.jpg' },
+    { id: 'p6', cat: 'arme', label: 'Topor de lupta', price: 10000, license: false, src: '/shop/topor_lupta.png' },
     { id: 'p7', cat: 'arme', label: 'Cheie Franceza', price: 10000, license: false, src: '/shop/casti.jpg' },
     { id: 'p8', cat: 'arme', label: 'Rozeta', price: 10000, license: false, src: '/shop/rozeta.png' },
     { id: 'p9', cat: 'arme', label: 'Lanterna', price: 10000, license: false, src: '/shop/vesta.jpg' },
@@ -23,7 +23,7 @@ const PRODUCTS = [
     { id: 'p11', cat: 'arme', label: 'Bata Metalica', price: 10000, license: false, src: '/shop/bata.png' },
     { id: 'p12', cat: 'haine', label: 'BeanieX Helmet Black', price: 5000, license: false, src: '/shop/casca.png' },
     { id: 'p13', cat: 'haine', label: 'Black Balaclava', price: 480, license: false, src: '/shop/balaclava.png' },
-    { id: 'p14', cat: 'haine', label: 'Heavy Vest', price: 3800, license: false, src: '/shop/sapca.jpg' },
+    { id: 'p14', cat: 'haine', label: 'Heavy Vest', price: 3800, license: false, src: '/shop/vesta.png' },
 ]
 
 const money = (n) => `${n.toLocaleString('ro-RO')} lei`
@@ -33,8 +33,8 @@ function GunShop() {
 
     const [category, setCategory] = useState('toate')
     const [query, setQuery] = useState('')
-    const [sizes, setSizes] = useState({})   // { productId: 'M' }
-    const [cart, setCart] = useState([])     // [{ key, id, size, qty }]
+    const [sizes, setSizes] = useState({})
+    const [cart, setCart] = useState([])
 
     const [nume, setNume] = useState('')
     const [telefon, setTelefon] = useState('')

@@ -326,7 +326,7 @@ function SerpentsMC() {
                     <div className="members-grid">
                         <div className="member-card">
                             <div className="member-photo">
-                                <img src="" alt="Oscar"/>
+                                <img src="/assets/oscar.png" alt="Oscar"/>
                             </div>
                             <h3>Oscar</h3>
                             <div className="role">Secretary</div>
@@ -365,7 +365,7 @@ function SerpentsMC() {
 
                         <div className="member-card">
                             <div className="member-photo">
-                                <img src="" alt="Șvabu"/>
+                                <img src="/assets/svabu.png" alt="Șvabu"/>
                             </div>
                             <h3>Șvabu</h3>
                             <div className="role">Enforcer</div>
@@ -378,7 +378,7 @@ function SerpentsMC() {
 
                         <div className="member-card">
                             <div className="member-photo">
-                                <img src="" alt="Mino"/>
+                                <img src="/assets/mino.png" alt="Mino"/>
                             </div>
                             <h3>Mino</h3>
                             <div className="role">Road Captain</div>
