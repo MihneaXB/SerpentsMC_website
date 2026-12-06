@@ -177,10 +177,6 @@ function SerpentsMC() {
                         </button>
                     )}
 
-                    <div className="eyebrow">
-                        Frăție pe două roți
-                    </div>
-
                     <h1 className="hero">
                         SERPENTS
                         <br/>
