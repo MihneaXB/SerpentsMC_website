@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {useNavigate} from 'react-router-dom'
-import './SerpentsMC.css'
+import './serpentsMC.css'
 import StreetGlide from '../../pages/streetGlide.jsx'
 
 function SerpentsMC() {
