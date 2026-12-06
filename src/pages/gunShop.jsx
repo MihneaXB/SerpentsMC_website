@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import './GunShop.css'
+import './gunShop.css'
 
 const CATEGORIES = [
     { id: 'toate', label: 'Toate' },
