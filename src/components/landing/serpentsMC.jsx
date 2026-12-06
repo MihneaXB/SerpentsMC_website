@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {useNavigate} from 'react-router-dom'
 import './SerpentsMC.css'
-import StreetGlide from '../../pages/StreetGlide.jsx'
+import StreetGlide from '../../pages/streetGlide.jsx'
 
 function SerpentsMC() {
     const [open, setOpen] = useState(false)
