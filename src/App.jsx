@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Home from './pages/home'
-import GunShop from './pages/GunShop.jsx'
+import GunShop from './pages/gunShop.jsx'
 import RentTequila from './pages/rentTequila.jsx'
 import EventsSerpents from './pages/eventsSerpents.jsx'
 
