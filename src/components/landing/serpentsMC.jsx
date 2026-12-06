@@ -157,7 +157,7 @@ function SerpentsMC() {
                         {mcHovered && (
                             <video
                                 ref={videoRef}
-                                src="/video_smalll.mp4"
+                                src="/video.mp4"
                                 loop
                                 playsInline
                                 preload="auto"

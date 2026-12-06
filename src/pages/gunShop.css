@@ -1,0 +1,668 @@
+.shop-page {
+    --void: #0a0c09;
+    --panel: #10130d;
+    --venom: #8FEF3B;
+    --venom-dim: #3d5c22;
+    --venom-glow: rgba(143, 239, 59, 0.35);
+    --ash: #d4d8c8;
+    --ash-dim: #767c6a;
+    --line: rgba(143, 239, 59, 0.14);
+
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+            radial-gradient(ellipse at 20% 10%, rgba(143, 239, 59, 0.05), transparent 55%),
+            var(--void);
+
+    color: var(--ash);
+    font-family: 'Inter', sans-serif;
+}
+
+.shop-page * {
+    box-sizing: border-box;
+}
+
+.shop-page ::selection {
+    background: var(--venom);
+    color: #080905;
+}
+
+.shop-page .booking-main {
+    flex: 1 0 auto;
+    padding: 120px 32px 100px;
+}
+
+
+/* ==================== BACK LINK ==================== */
+
+.shop-page .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--ash-dim);
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
+    margin-bottom: 48px;
+
+    transition: 0.2s;
+}
+
+.shop-page .back-link:hover {
+    color: var(--venom);
+}
+
+
+/* ==================== HEAD ==================== */
+
+.shop-page .booking-head {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.shop-page .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    color: var(--venom);
+
+    margin-bottom: 18px;
+
+    display: flex;
+    justify-content: center;
+}
+
+.shop-page .eyebrow::before {
+    content: "◆ ";
+}
+
+.shop-page h1.hero {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+
+    color: var(--ash);
+
+    margin: 0 0 20px;
+}
+
+.shop-page h1.hero .accent {
+    color: var(--venom);
+    text-shadow: 0 0 26px var(--venom-glow);
+}
+
+.shop-page p.lede {
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: var(--ash-dim);
+
+    max-width: 480px;
+
+    margin: 0 auto;
+}
+
+
+/* ==================== BUTTONS ==================== */
+
+.shop-page .btn {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: #08090a;
+    background: var(--venom);
+
+    border: none;
+
+    padding: 16px 30px;
+
+    width: fit-content;
+
+    cursor: pointer;
+
+    box-shadow:
+            0 0 0 1px var(--venom-dim),
+            0 0 22px var(--venom-glow);
+
+    transition: 0.2s;
+}
+
+.shop-page .btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.shop-page .btn.ghost {
+    background: transparent;
+    color: var(--venom);
+    box-shadow: 0 0 0 1px var(--venom-dim);
+}
+
+.shop-page .btn.ghost:hover {
+    background: rgba(143, 239, 59, 0.08);
+}
+
+
+/* ==================== TOOLBAR (filtre + căutare) ==================== */
+
+.shop-page .shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: 1200px;
+    margin: 0 auto 28px;
+}
+
+.shop-page .shop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.shop-page .shop-filter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--ash-dim);
+    background: transparent;
+
+    border: 1px solid var(--line);
+
+    padding: 9px 16px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.shop-page .shop-filter:hover {
+    color: var(--ash);
+    border-color: var(--venom-dim);
+}
+
+.shop-page .shop-filter.active {
+    color: var(--venom);
+    border-color: var(--venom);
+    background: rgba(143, 239, 59, 0.06);
+}
+
+.shop-page .shop-search,
+.shop-page .size-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+
+    color: var(--ash);
+    background: var(--void);
+
+    border: 1px solid var(--line);
+
+    padding: 9px 12px;
+
+    transition: 0.2s;
+}
+
+.shop-page .shop-search {
+    min-width: 240px;
+}
+
+.shop-page .shop-search::placeholder {
+    color: var(--ash-dim);
+    opacity: 0.6;
+}
+
+.shop-page .shop-search:focus,
+.shop-page .size-select:focus {
+    outline: none;
+    border-color: var(--venom-dim);
+    box-shadow: 0 0 0 1px var(--venom-dim);
+}
+
+.shop-page .shop-filter:focus-visible,
+.shop-page .qty button:focus-visible {
+    outline: 2px solid var(--venom);
+    outline-offset: 2px;
+}
+
+.shop-page .size-select option {
+    background: var(--void);
+    color: var(--ash);
+}
+
+
+/* ==================== LAYOUT: catalog + coș ==================== */
+
+.shop-page .booking-body {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+    gap: 40px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    align-items: start;
+}
+
+.shop-page .catalog-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--ash-dim);
+
+    margin-bottom: 16px;
+}
+
+
+/* ==================== PRODUSE ==================== */
+
+.shop-page .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.shop-page .product {
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+
+    transition: 0.25s;
+}
+
+.shop-page .product:hover {
+    border-color: var(--venom-dim);
+    background: rgba(143, 239, 59, 0.04);
+}
+
+.shop-page .product-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+
+    background: var(--panel);
+}
+
+.shop-page .product-img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    padding: 8px;
+
+    display: block;
+}
+
+.shop-page .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 14px;
+
+    flex: 1;
+}
+
+.shop-page .product-info h3 {
+    margin: 0;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+
+    color: var(--ash);
+}
+
+.shop-page .product-info .btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+.shop-page .product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.shop-page .price {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+
+    color: var(--venom);
+
+    white-space: nowrap;
+}
+
+.shop-page .product-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+
+    color: var(--ash-dim);
+
+    margin: 0;
+}
+
+.shop-page .field-error {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+
+    color: #ef6b5b;
+}
+
+
+/* ==================== COȘ + FORMULAR ==================== */
+
+.shop-page .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+
+    padding: 28px;
+}
+
+.shop-page .cart-empty {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ash-dim);
+}
+
+.shop-page .cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.shop-page .cart-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 14px;
+}
+
+.shop-page .cart-name small {
+    color: var(--ash-dim);
+}
+
+.shop-page .qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shop-page .qty button {
+    font-family: 'JetBrains Mono', monospace;
+
+    color: var(--ash);
+    background: transparent;
+
+    border: 1px solid var(--line);
+
+    width: 28px;
+    height: 28px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.shop-page .qty button:hover {
+    color: var(--venom);
+    border-color: var(--venom-dim);
+}
+
+.shop-page .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+
+    padding: 4px 0;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.shop-page .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shop-page .field span:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--ash-dim);
+}
+
+.shop-page .field input,
+.shop-page .field textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+
+    color: var(--ash);
+    background: var(--void);
+
+    border: 1px solid var(--line);
+
+    padding: 12px 14px;
+
+    resize: vertical;
+
+    transition: 0.2s;
+}
+
+.shop-page .field input::placeholder,
+.shop-page .field textarea::placeholder {
+    color: var(--ash-dim);
+    opacity: 0.6;
+}
+
+.shop-page .field input:focus,
+.shop-page .field textarea:focus {
+    outline: none;
+    border-color: var(--venom-dim);
+    box-shadow: 0 0 0 1px var(--venom-dim);
+}
+
+
+/* ==================== CONFIRMARE ==================== */
+
+.shop-page .booking-confirm {
+    max-width: 520px;
+    margin: 12vh auto 0;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.shop-page .booking-confirm .btn {
+    margin: 12px auto 0;
+}
+
+
+/* ==================== FOOTER ==================== */
+
+.shop-page .site-footer {
+    position: relative;
+
+    width: 100%;
+    padding: 34px 5% 38px;
+
+    background: #080a07;
+    border-top: 1px solid var(--line);
+    color: var(--ash-dim);
+
+    flex-shrink: 0;
+}
+
+.shop-page .footer-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 80px;
+    height: 1px;
+
+    background: var(--venom);
+    box-shadow: 0 0 14px var(--venom-glow);
+
+    transform: translateX(-50%);
+}
+
+.shop-page .footer-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.shop-page .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    color: var(--ash);
+}
+
+.shop-page .footer-mark {
+    color: var(--venom);
+    font-size: 8px;
+    text-shadow: 0 0 10px var(--venom-glow);
+}
+
+.shop-page .footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.shop-page .footer-label {
+    color: var(--ash-dim);
+}
+
+.shop-page .footer-author {
+    color: var(--venom);
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.shop-page .footer-author:hover {
+    text-shadow: 0 0 12px var(--venom-glow);
+}
+
+.shop-page .footer-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .04em;
+    color: #555a4f;
+}
+
+
+/* ==================== MOBIL ==================== */
+
+@media (max-width: 880px) {
+    .shop-page .booking-main {
+        padding: 90px 20px 70px;
+    }
+
+    .shop-page .booking-body {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .shop-page .shop-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .shop-page .site-footer {
+        padding: 32px 28px;
+    }
+
+    .shop-page .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .shop-page .footer-credit {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 560px) {
+    .shop-page .site-footer {
+        padding: 28px 20px;
+    }
+
+    .shop-page .footer-copy {
+        font-size: 8px;
+    }
+
+    .shop-page .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}

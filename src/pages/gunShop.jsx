@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import './programareTatoo.css'
-import './gunshop.css'
+import './GunShop.css'
 
 const CATEGORIES = [
     { id: 'toate', label: 'Toate' },
@@ -90,6 +89,7 @@ function GunShop() {
         if (!cart.length) next.cart = 'Adauga cel putin un produs in cos'
         if (!nume.trim()) next.nume = 'Introdu numele tau'
         if (!telefon.replace(/\D/g, '')) next.telefon = 'Introdu un numar de telefon'
+        if (!/^\d{4,8}$/.test(iban)) next.iban = 'IBAN-ul trebuie sa aiba 4 sau 5 cifre'
 
         setErrors(next)
         return Object.keys(next).length === 0
@@ -104,8 +104,7 @@ function GunShop() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    nume, telefon, mesaj, total,
-                    iban: iban.replace(/\s/g, '').toUpperCase(),
+                    nume, telefon, mesaj, total, iban,
                     produse: lines.map((l) => ({
                         produs: l.product.label,
                         marime: l.size,
@@ -122,7 +121,7 @@ function GunShop() {
 
     if (submitted) {
         return (
-            <div className="booking-page">
+            <div className="shop-page">
                 <div className="booking-confirm">
                     <div className="eyebrow">Serpents Gunshop</div>
 
@@ -147,7 +146,7 @@ function GunShop() {
     }
 
     return (
-        <div className="booking-page">
+        <div className="shop-page">
             <div className="booking-main">
                 <button className="back-link" onClick={() => navigate('/')}>
                     ← Inapoi
@@ -205,7 +204,7 @@ function GunShop() {
                             <p className="lede">Niciun produs gasit. Incearca alt cuvant sau alta categorie.</p>
                         )}
 
-                        <div className="catalog-grid product-grid">
+                        <div className="product-grid">
                             {visible.map((p) => (
                                 <article className="product" key={p.id}>
                                     <div className="product-img">
@@ -323,13 +322,15 @@ function GunShop() {
 
                             <input
                                 type="text"
+                                inputMode="numeric"
+                                maxLength={5}
                                 value={iban}
-                                onChange={(e) => setIban(e.target.value)}
-                                placeholder= "xxxx"
-                                autoComplete="iban"
+                                onChange={(e) => setIban(e.target.value.replace(/\D/g, ''))}
+                                placeholder="xxxx"
+                                autoComplete="off"
                             />
 
-                            {errors.telefon && <span className="field-error">{errors.telefon}</span>}
+                            {errors.iban && <span className="field-error">{errors.iban}</span>}
                         </label>
 
                         <label className="field">
@@ -377,3 +378,4 @@ function GunShop() {
 }
 
 export default GunShop
+
