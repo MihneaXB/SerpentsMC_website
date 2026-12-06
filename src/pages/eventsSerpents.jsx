@@ -184,6 +184,8 @@ const EVENTS = [
         gallery: [
 
         ],
+        link: "https://discord.com/channels/376889785261883395/748567676468723742/1565029510359818292",
+        linkLabel: "Vezi pe Discord!",
     },
     {
         id: "liars_bar_121126",
