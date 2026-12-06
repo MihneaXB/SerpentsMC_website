@@ -1,0 +1,181 @@
+/* Clase noi pentru magazin. Nu defineste culori sau fonturi proprii:
+   mosteneste tot din programareTatoo.css (currentColor / inherit).
+   Daca ai variabile CSS pentru accent, inlocuieste --shop-accent mai jos. */
+
+.booking-page {
+    --shop-line: color-mix(in srgb, currentColor 22%, transparent);
+    --shop-accent: var(--accent, currentColor);
+}
+
+.shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 24px;
+}
+
+.shop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.shop-filter {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--shop-line);
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.shop-filter.active,
+.shop-filter:hover {
+    border-color: var(--shop-accent);
+}
+
+.shop-search,
+.size-select {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--shop-line);
+    padding: 8px 12px;
+}
+
+.shop-search {
+    min-width: 220px;
+}
+
+.shop-search:focus,
+.size-select:focus,
+.shop-filter:focus-visible,
+.qty button:focus-visible {
+    outline: 2px solid var(--shop-accent);
+    outline-offset: 2px;
+}
+
+.size-select option {
+    color: initial;
+}
+
+/* produse */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.product {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--shop-line);
+}
+
+.product-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: fit;
+    display: block;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    flex: 1;
+}
+
+.product-info h3 {
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+}
+
+.product-info .btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+.product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.price {
+    color: var(--shop-accent);
+    white-space: nowrap;
+}
+
+.product-note {
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin: 0;
+}
+
+/* cos */
+.cart-empty {
+    opacity: 0.7;
+    margin: 0;
+}
+
+.cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--shop-line);
+}
+
+.cart-name small {
+    opacity: 0.7;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--shop-line);
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 1.1em;
+}
+
+@media (max-width: 720px) {
+    .shop-search {
+        width: 100%;
+    }
+}
