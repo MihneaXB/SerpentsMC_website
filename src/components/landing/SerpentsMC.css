@@ -760,6 +760,17 @@
     color: var(--ash-dim);
 }
 
+.member-card .contact a {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.member-card .contact a:hover {
+    color: var(--venom);
+    text-decoration: underline;
+}
+
 /* ==================== EVENTS CTA ==================== */
 
 .app .events-cta {

@@ -1,0 +1,209 @@
+/* Nu definește culori sau fonturi proprii: moștenește din tema existentă.
+   Dacă ai variabilă CSS pentru accent, schimb --sg-accent. */
+
+.sg {
+    --sg-line: color-mix(in srgb, currentColor 22%, transparent);
+    --sg-accent: var(--accent, #84e639);
+}
+
+.sg-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.sg-view {
+    position: relative;
+    min-height: 460px;
+    border: 1px solid var(--sg-line);
+    overflow: hidden;
+}
+
+.sg-view model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    --poster-color: transparent;
+    background: transparent;
+}
+
+.sg-view-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-size: 0.75em;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.sg-status {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    font-size: 0.8em;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.sg-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--sg-line);
+}
+
+.sg-controls-head p {
+    margin: 6px 0 0;
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+.sg-materials {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.sg-material {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.sg-material:hover,
+.sg-material.active {
+    border-color: var(--sg-accent);
+}
+
+.sg-material.active {
+    background: color-mix(in srgb, var(--sg-accent) 16%, transparent);
+}
+
+.sg-swatch {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--sg-line);
+    background: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.sg-paint {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--sg-line);
+}
+
+.sg-label {
+    font-size: 0.75em;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+.sg-paint-row {
+    display: flex;
+    gap: 10px;
+}
+
+.sg-paint-row input[type='color'] {
+    width: 48px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--sg-line);
+    background: transparent;
+    cursor: pointer;
+}
+
+.sg-paint-row input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--sg-line);
+}
+
+.sg-flat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+}
+
+.sg-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.sg-btn {
+    padding: 10px 14px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--sg-line);
+    cursor: pointer;
+}
+
+.sg-btn:hover:not(:disabled) {
+    border-color: var(--sg-accent);
+}
+
+.sg-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.sg-help {
+    margin-top: 20px;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+.sg-material:focus-visible,
+.sg-btn:focus-visible,
+.sg-paint-row input:focus-visible {
+    outline: 2px solid var(--sg-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+    .sg-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .sg-view,
+    .sg-view model-viewer {
+        min-height: 340px;
+    }
+}
+
+.sg-help a {
+    color: inherit;
+    text-decoration: underline;
+}
+ 
