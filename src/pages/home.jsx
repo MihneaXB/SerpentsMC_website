@@ -1,4 +1,4 @@
-import SerpentsMC from '../components/landing/SerpentsMC'
+import SerpentsMC from '../components/landing/serpentsMC'
 
 function Home() {
     return <SerpentsMC />
