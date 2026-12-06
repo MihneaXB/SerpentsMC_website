@@ -271,7 +271,10 @@ function SerpentsMC() {
                                         Catalog →
                                     </button>
 
-                                    <button className="link" onClick={() => navigate('https://discord.gg/csAMTMZVKf')}>
+                                    <button
+                                        className="link"
+                                        onClick={() => window.open('https://discord.gg/csAMTMZVKf', '_blank', 'noopener,noreferrer')}
+                                    >
                                         Angajează-te →
                                     </button>
                                 </nav>
