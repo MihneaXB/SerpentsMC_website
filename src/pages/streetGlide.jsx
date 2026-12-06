@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import './StreetGlide.css'
+import './streetGlide.css'
 
 const MODEL_SRC = '/assets/harley-davidson_model.glb'
 const STORAGE_KEY = 'serpents-streetglide-colors'
