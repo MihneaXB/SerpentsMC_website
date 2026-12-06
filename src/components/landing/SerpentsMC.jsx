@@ -568,7 +568,7 @@ function SerpentsMC() {
                     <div className="stats">
 
                         <div>
-                            <b>2</b>
+                            <b>3</b>
                             <span>chaptere</span>
                         </div>
 
@@ -580,10 +580,6 @@ function SerpentsMC() {
                     </div>
 
                     <nav className="mc-nav">
-
-                        <button onClick={() => handleScroll('mc-story')}>
-                            Povestea noastra
-                        </button>
 
                         <button onClick={() => handleScroll('members')}>
                             Membri
@@ -614,11 +610,6 @@ function SerpentsMC() {
                         <br />
                         CLUBULUI
                     </h1>
-
-                    <p className="lede">
-                        Ce ține clubul pe picioare cât timp motoarele
-                        se odihnesc.
-                    </p>
 
                     <div className="cards">
 
