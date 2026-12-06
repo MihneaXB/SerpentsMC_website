@@ -391,3 +391,21 @@
     letter-spacing: .04em;
     color: #555a4f;
 }
+
+.event-link {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.event-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}

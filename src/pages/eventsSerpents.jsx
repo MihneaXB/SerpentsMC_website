@@ -161,9 +161,75 @@ const EVENTS = [
 
         ],
     },
+    {
+        id: "call_of_the_wild_240826",
+        title: "SERPENTS MC – CALL OF THE WILD",
+        date: "24 August 2026",
+        location: "Serpents MC Gun Shop – Sandy Shores",
+        description: "Serpents MC vă provoacă la un nou eveniment: CALL OF THE WILD – Concursul de Ținută de Vânător!",
+        poster: "/eventsIMG/call_of_the_wild_240826.png",
+        gallery: [
+            "/eventsIMG/call_of_the_wild_photo1.png",
+            "/eventsIMG/call_of_the_wild_photo2.png",
+            "/eventsIMG/call_of_the_wild_photo3.png",
+        ],
+    },
+    {
+        id: "pool_biliard_281026",
+        title: "SERPENTS MC – CAMPIONAT DE BILIARD",
+        date: "28 Octombrie 2026",
+        location: "Serpents MC Club Tequila (Los Santos, lângă Spital)",
+        description: "Ai precizia necesară pentru a domina masa sub privirile Serpents MC?",
+        poster: "/eventsIMG/pool_biliard_281026.png",
+        gallery: [
+
+        ],
+    },
+    {
+        id: "liars_bar_121126",
+        title: "SERPENTS MC – Liar's Bar",
+        date: "12 Noiembrie 2026",
+        location: "Serpents MC Gun Shop – Sandy Shores",
+        description: "Serpents MC va invita la eveniment.",
+        poster: "/eventsIMG/liars_bar_121126.png",
+        gallery: [
+
+        ],
+        link: "https://discord.com/channels/376889785261883395/748567676468723742/1570443953218654290",
+        linkLabel: "Vezi pe Discord!",
+    },
+    {
+        id: "moto_fight_131126",
+        title: "SERPENTS MC – MOTO FIGHT",
+        date: "13 Noiembrie 2026",
+        location: "ROXWOOD STATE PARK",
+        description: "Serpents MC convoacă toți pasionații de adrenalină și motorizate din tot orașul la cel mai brutal și spectaculos eveniment pe două roți din Los Santos! Toate motoarele se bat în același timp, la grămadă!",
+        poster: "/eventsIMG/moto_fight_131126.png",
+        gallery: [
+
+        ],
+        link: "https://discord.com/channels/376889785261883395/748567676468723742/1570788115642327050",
+        linkLabel: "Vezi pe Discord!",
+    },
+    {
+        id: "serpents_game_271126",
+        title: "SERPENTS MC – THE SERPENT'S GAME",
+        date: "27 Noiembrie 2026",
+        location: "Serpents MC Club Tequila (Los Santos, lângă Spital)",
+        description: "Crezi că ai atenția, inteligența și reflexele necesare pentru a învinge? SERPENTS MC vă invită la un eveniment competitiv în care memoria, logica și viteza de reacție vor face diferența!",
+        poster: "/eventsIMG/serpents_game_271126.png",
+        gallery: [
+
+        ],
+        link: "https://discord.com/channels/376889785261883395/748567676468723742/1575842683258273882",
+        linkLabel: "Vezi pe Discord!",
+    },
 ];
 
 function EventCard({ event }) {
+    const navigate = useNavigate();
+    const isExternal = /^https?:\/\//.test(event.link ?? "");
+
     return (
         <article className="event-card">
             <div className="event-poster">
@@ -180,6 +246,27 @@ function EventCard({ event }) {
                 <div className="event-overlay-title">{event.title}</div>
                 <div className="event-overlay-meta">{event.date}</div>
                 <p className="event-overlay-desc">{event.description}</p>
+
+                {event.link && (
+                    isExternal ? (
+                        <a
+                            className="event-link"
+                            href={event.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {event.linkLabel ?? "Vezi detalii"} →
+                        </a>
+                    ) : (
+                        <button
+                            type="button"
+                            className="event-link"
+                            onClick={() => navigate(event.link)}
+                        >
+                            {event.linkLabel ?? "Vezi detalii"} →
+                        </button>
+                    )
+                )}
 
                 <div className="event-gallery">
                     {event.gallery.map((src, i) => (
