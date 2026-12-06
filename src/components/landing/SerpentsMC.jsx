@@ -227,10 +227,6 @@ function SerpentsMC() {
 
                 <section className="panel biz">
 
-                    <div className="eyebrow">
-                        Sub aceeași emblemă
-                    </div>
-
                     <h1 className="hero business-title">
                         AFACERILE
                         <br />
