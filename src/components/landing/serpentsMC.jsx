@@ -3,9 +3,11 @@ import {useNavigate} from 'react-router-dom'
 import './serpentsMC.css'
 import StreetGlide from '../../pages/streetGlide.jsx'
 
+const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover:none)').matches
+
 function SerpentsMC() {
-    const [open, setOpen] = useState(false)
-    const [mcHovered, setMcHovered] = useState(false)
+    const [open, setOpen] = useState(isTouch)
+    const [mcHovered, setMcHovered] = useState(isTouch)
     const [soundOn, setSoundOn] = useState(false)
     const closeTimer = useRef(null)
     const videoRef = useRef(null)
@@ -22,16 +24,28 @@ function SerpentsMC() {
     }, [])
 
     const handleLeaveRoot = useCallback(() => {
+        if (isTouch) {
+            return
+        }
+
         closeTimer.current = setTimeout(() => {
             setOpen(false)
         }, 260)
     }, [])
 
     const handleMcHover = () => {
+        if (isTouch) {
+            return
+        }
+
         setMcHovered(true)
     }
 
     const handleMcLeave = () => {
+        if (isTouch) {
+            return
+        }
+
         setMcHovered(false)
         setSoundOn(false)
     }
@@ -93,6 +107,9 @@ function SerpentsMC() {
     }, [])
 
     useEffect(() => {
+        if(isTouch){
+            return
+        }
 
         const updateScrollLock = () => {
             if (window.scrollY <= 5 && !open) {
@@ -161,6 +178,7 @@ function SerpentsMC() {
                                 loop
                                 playsInline
                                 preload="auto"
+                                disablePictureInPicture
                             />
                         )}
                     </div>
@@ -178,14 +196,22 @@ function SerpentsMC() {
                         </button>
                     )}
 
-                    <h1 className="hero">
-                        SERPENTS
-                        <br/>
+                    <div className="mc-title">
+                        <img
+                            className="mc-title-logo"
+                            src="/Serpents_MC_logo.png"
+                            alt="Serpents MC logo"
+                        />
 
-                        <span className="accent">
-                        MC
-            </span>
-                    </h1>
+                        <h1 className="hero">
+                            SERPENTS
+                            <br/>
+
+                            <span className="accent">
+            MC
+        </span>
+                        </h1>
+                    </div>
 
                     <p className="lede">
                         God Forgives

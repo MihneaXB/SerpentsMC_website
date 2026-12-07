@@ -623,12 +623,25 @@
 
 @media (max-width: 880px) {
     .shop-page .booking-main {
-        padding: 90px 20px 70px;
+        padding: 24px 16px 60px;
+    }
+
+    .shop-page .back-link {
+        margin-bottom: 20px;
+        padding-left: 0;
+    }
+
+    .shop-page .booking-head {
+        margin-bottom: 28px;
+    }
+
+    .shop-page .booking-form {
+        padding: 20px;
     }
 
     .shop-page .booking-body {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 32px;
     }
 
     .shop-page .shop-search {
@@ -649,20 +662,5 @@
     .shop-page .footer-credit {
         flex-direction: column;
         gap: 5px;
-    }
-}
-
-@media (max-width: 560px) {
-    .shop-page .site-footer {
-        padding: 28px 20px;
-    }
-
-    .shop-page .footer-copy {
-        font-size: 8px;
-    }
-
-    .shop-page .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
     }
 }

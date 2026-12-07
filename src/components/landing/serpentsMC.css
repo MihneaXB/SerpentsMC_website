@@ -1097,7 +1097,34 @@
 
 /* ==================== MOBILE ==================== */
 
+.app .mc-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+.app .mc-title h1.hero {
+    margin-bottom: 0;
+}
+
+.app .mc-title-logo {
+    display: none;
+}
+
 @media (max-width: 880px) {
+
+    .app .mc-title-logo {
+        display: block;
+
+        flex: none;
+
+        width: 76px;
+        height: 76px;
+
+        object-fit: contain;
+    }
 
     .app .split {
         grid-template-columns: 1fr;
@@ -1134,10 +1161,13 @@
         font-size: 17px;
     }
 
+    .info-content {
+        padding-left: 0;
+    }
+
     .info-section {
         min-height: auto;
-
-        padding: 100px 28px;
+        padding: 80px 28px;
     }
 
     .info-section h2 {
