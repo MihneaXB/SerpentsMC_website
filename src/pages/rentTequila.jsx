@@ -6,7 +6,7 @@ const WEEKDAY_RATE = 50000;
 const WEEKEND_RATE = 50000;
 const CLEANING_FEE = 5000;
 const MIN_HOURS = 2;
-const MAX_HOURS = 10000;
+const MAX_HOURS = 10;
 
 const DAY_NAMES = [
     "Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă",
@@ -196,13 +196,24 @@ export default function RentTequila({ onSubmit }) {
                             <strong>{total} RON</strong>
                         </div>
 
-                        <button type="submit" className="rent-btn" disabled={!canSubmit}>
-                            Trimite cerere de rezervare
+                        <button
+                            type="submit"
+                            className={`rent-btn ${submitted ? 'is-done' : ''}`}
+                            disabled={!canSubmit || submitted}
+                            aria-label={submitted ? 'Cerere trimisă' : 'Trimite cerere de rezervare'}
+                        >
+                            {submitted ? (
+                                <svg className="rent-check" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 13l4 4L19 7" />
+                                </svg>
+                            ) : (
+                                'Trimite cerere de rezervare'
+                            )}
                         </button>
 
                         {submitted && (
-                            <p className="rent-confirm">
-                                Cererea a fost pregătită — urmează confirmarea disponibilității.
+                            <p className="rent-confirm" role="status">
+                                Te așteptăm la locație pentru detaliile finale
                             </p>
                         )}
 

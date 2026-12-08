@@ -290,10 +290,7 @@ function SerpentsMC() {
                                         Catalog →
                                     </button>
 
-                                    <button
-                                        className="link"
-                                        onClick={() => window.open('https://discord.gg/csAMTMZVKf', '_blank', 'noopener,noreferrer')}
-                                    >
+                                    <button className="link" onClick={() => navigate('/angajare')}>
                                         Angajează-te →
                                     </button>
                                 </nav>
@@ -358,8 +355,6 @@ function SerpentsMC() {
                             <div className="role">Secretary</div>
                             <div className="contact">
                                 <span>000-0092</span>
-                                <a className="link" href="https://discord.com/users/269147696894312450"
-                                   target="_blank"  rel="noopener noreferrer">vladonsky@fplayt.ro</a>
                             </div>
                         </div>
 
@@ -371,8 +366,6 @@ function SerpentsMC() {
                             <div className="role">Treasurer</div>
                             <div className="contact">
                                 <span>333-2455</span>
-                                <a className="link" href="https://discord.com/users/938474341853720668"
-                                   target="_blank"  rel="noopener noreferrer">mdstas@fplayt.ro</a>
                             </div>
                         </div>
 
@@ -384,8 +377,6 @@ function SerpentsMC() {
                             <div className="role">Enforcer</div>
                             <div className="contact">
                                 <span>733-6594</span>
-                                <a className="link" href="https://discord.com/users/1153993331886534656"
-                                   target="_blank"  rel="noopener noreferrer">ericz_11@fplayt.ro</a>
                             </div>
                         </div>
 
@@ -397,8 +388,6 @@ function SerpentsMC() {
                             <div className="role">Enforcer</div>
                             <div className="contact">
                                 <span>450-3973</span>
-                                <a className="link" href="https://discord.com/users/710475177405841571"
-                                   target="_blank"  rel="noopener noreferrer">svabu38071@fplayt.ro</a>
                             </div>
                         </div>
 
@@ -410,8 +399,6 @@ function SerpentsMC() {
                             <div className="role">Road Captain</div>
                             <div className="contact">
                                 <span>062-8469</span>
-                                <a className="link" href="https://discord.com/users/1391728292003975178"
-                                   target="_blank"  rel="noopener noreferrer">mino_fpt@fplayt.ro</a>
                             </div>
                         </div>
                     </div>

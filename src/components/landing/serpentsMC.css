@@ -1015,7 +1015,6 @@
     z-index: 1;
 }
 
-
 .info-section {
     position: relative;
 
@@ -1087,13 +1086,11 @@
     text-align: left;
 }
 
-
 /* ==================== HIDDEN SECTION ==================== */
 
 .hidden-section {
     display: none;
 }
-
 
 /* ==================== MOBILE ==================== */
 
