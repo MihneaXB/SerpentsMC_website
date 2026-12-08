@@ -226,6 +226,19 @@ const EVENTS = [
         link: "https://discord.com/channels/376889785261883395/748567676468723742/1575842683258273882",
         linkLabel: "Vezi pe Discord!",
     },
+    {
+        id: "find_biker_071226",
+        title: "SERPENTS MC – FIND THE BIKER",
+        date: "07 Decembrie 2026",
+        location: "Serpents MC Gun Shop – Sandy Shores",
+        description: " Ești gata să intri în joc și să-ți testezi spiritul de observație? Serpents MC vă invită la un eveniment în care trebuie să vă folosiți spiritul de observați și atenția pentru a caștiga! ",
+        poster: "/eventsIMG/find_biker_071226.png",
+        gallery: [
+
+        ],
+        link: "https://discord.com/channels/376889785261883395/748567676468723742/1579557215684272201",
+        linkLabel: "Vezi pe Discord!",
+    },
 ];
 
 function EventCard({ event }) {
