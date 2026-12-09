@@ -358,16 +358,16 @@ function SerpentsMC() {
                             </div>
                         </div>
 
-                        <div className="member-card">
-                            <div className="member-photo">
-                                <img src="" alt="Stas"/>
-                            </div>
-                            <h3>Stas</h3>
-                            <div className="role">Treasurer</div>
-                            <div className="contact">
-                                <span>333-2455</span>
-                            </div>
-                        </div>
+                        {/*<div className="member-card">*/}
+                        {/*    <div className="member-photo">*/}
+                        {/*        <img src="" alt="Stas"/>*/}
+                        {/*    </div>*/}
+                        {/*    <h3>Stas</h3>*/}
+                        {/*    <div className="role">Treasurer</div>*/}
+                        {/*    <div className="contact">*/}
+                        {/*        <span>333-2455</span>*/}
+                        {/*    </div>*/}
+                        {/*</div>*/}
 
                         <div className="member-card">
                             <div className="member-photo">
