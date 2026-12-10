@@ -371,7 +371,7 @@ function SerpentsMC() {
 
                         <div className="member-card">
                             <div className="member-photo">
-                                <img src="" alt="Valiza"/>
+                                <img src="/assets/valiza.png" alt="Valiza"/>
                             </div>
                             <h3>Valiză</h3>
                             <div className="role">Enforcer</div>
