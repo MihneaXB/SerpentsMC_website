@@ -1,0 +1,129 @@
+.nxt-page {
+    --void: #0a0c09;
+    --venom: #8FEF3B;
+    --venom-dim: #3d5c22;
+    --ash: #d4d8c8;
+    --ash-dim: #767c6a;
+    --line: rgba(143, 239, 59, 0.14);
+
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+
+    background:
+            radial-gradient(ellipse at 15% 10%, rgba(143, 239, 59, 0.06), transparent 55%),
+            var(--void);
+    color: var(--ash);
+    font-family: 'Inter', sans-serif;
+}
+
+.nxt-page *,
+.nxt-page *::before,
+.nxt-page *::after {
+    box-sizing: border-box;
+}
+
+.nxt-main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.nxt-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.nxt-nav button,
+.nxt-nav a {
+    padding: 0 0 4px;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    color: var(--ash-dim);
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nxt-nav button:hover,
+.nxt-nav a:hover {
+    color: var(--venom);
+    border-color: var(--venom-dim);
+}
+
+.nxt-msg {
+    padding: 64px 0;
+    text-align: center;
+    color: var(--ash-dim);
+}
+
+.nxt-more h2 {
+    margin: 0 0 16px;
+
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--venom);
+}
+
+.nxt-more ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.nxt-more li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    transition: 0.25s;
+}
+
+.nxt-more li:hover {
+    border-color: var(--venom-dim);
+    background: rgba(143, 239, 59, 0.04);
+}
+
+.nxt-more img {
+    flex: none;
+    width: 72px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+}
+
+.nxt-more h3 {
+    margin: 0 0 6px;
+
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ash);
+}
+
+.nxt-more p {
+    margin: 0;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ash-dim);
+}

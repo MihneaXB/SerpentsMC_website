@@ -1,0 +1,341 @@
+/* Pagina de administrare – aceleași culori și fonturi ca restul site-ului */
+
+.adm {
+    --void: #0a0c09;
+    --panel: #10130d;
+    --venom: #8FEF3B;
+    --venom-dim: #3d5c22;
+    --venom-glow: rgba(143, 239, 59, 0.35);
+    --ash: #d4d8c8;
+    --ash-dim: #767c6a;
+    --line: rgba(143, 239, 59, 0.14);
+    --danger: #ff6b5a;
+
+    position: relative;
+    max-width: 860px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 56px 20px 96px;
+
+    display: grid;
+    align-content: start;
+    gap: 22px;
+
+    color: var(--ash);
+    font-family: 'Inter', sans-serif;
+    color-scheme: dark;
+}
+
+.adm,
+.adm * {
+    box-sizing: border-box;
+}
+
+/* fundalul acoperă toată pagina, nu doar coloana */
+.adm::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+            radial-gradient(ellipse at 15% 10%, rgba(143, 239, 59, 0.06), transparent 55%),
+            var(--void);
+}
+
+.adm ::selection {
+    background: var(--venom);
+    color: #080905;
+}
+
+/* ==================== TITLURI ==================== */
+
+.adm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.adm h1 {
+    margin: 0;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ash);
+}
+
+.adm h2 {
+    margin: 0;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--venom);
+}
+
+/* ==================== CARDURI ==================== */
+
+.adm-card {
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid var(--line);
+}
+
+p.adm-card {
+    margin: 0;
+    color: var(--ash-dim);
+    line-height: 1.6;
+}
+
+/* ==================== CÂMPURI ==================== */
+
+.adm label {
+    display: grid;
+    gap: 8px;
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash-dim);
+}
+
+.adm label small {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--venom-dim);
+}
+
+.adm input:not([type="file"]),
+.adm textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.5;
+
+    color: var(--ash);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    border-radius: 0;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.adm textarea {
+    resize: vertical;
+}
+
+.adm input::placeholder,
+.adm textarea::placeholder {
+    color: #555a4f;
+}
+
+.adm input:not([type="file"]):focus,
+.adm textarea:focus {
+    outline: none;
+    border-color: var(--venom-dim);
+    box-shadow: 0 0 0 1px var(--venom-dim), 0 0 18px rgba(143, 239, 59, 0.08);
+}
+
+/* câmpul de fișier */
+.adm input[type="file"] {
+    padding: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    text-transform: none;
+
+    color: var(--venom);
+    background: transparent;
+    border: 1px solid var(--venom-dim);
+    cursor: pointer;
+}
+
+.adm input[type="file"]::file-selector-button:hover {
+    background: rgba(143, 239, 59, 0.08);
+}
+
+.adm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.adm-row.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ==================== BUTOANE ==================== */
+
+.adm-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.adm-btn {
+    width: fit-content;
+    padding: 14px 26px;
+
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    color: #08090a;
+    background: var(--venom);
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+
+    box-shadow: 0 0 0 1px var(--venom-dim), 0 0 22px var(--venom-glow);
+    transition: 0.2s;
+}
+
+.adm-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.adm-btn.ghost {
+    color: var(--venom);
+    background: transparent;
+    box-shadow: 0 0 0 1px var(--venom-dim);
+}
+
+.adm-btn.ghost:hover {
+    background: rgba(143, 239, 59, 0.08);
+    filter: none;
+}
+
+.adm-btn.danger {
+    color: var(--danger);
+    background: transparent;
+    box-shadow: 0 0 0 1px rgba(255, 107, 90, 0.4);
+}
+
+.adm-btn.danger:hover {
+    background: rgba(255, 107, 90, 0.08);
+    filter: none;
+}
+
+.adm-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+
+.adm-btn:focus-visible,
+.adm input[type="file"]:focus-visible {
+    outline: 2px solid var(--venom);
+    outline-offset: 3px;
+}
+
+/* ==================== MESAJE ==================== */
+
+.adm-error,
+.adm-ok {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.adm-error {
+    color: var(--danger);
+    border: 1px solid rgba(255, 107, 90, 0.35);
+    background: rgba(255, 107, 90, 0.06);
+}
+
+.adm-ok {
+    color: var(--venom);
+    border: 1px solid var(--venom-dim);
+    background: rgba(143, 239, 59, 0.06);
+}
+
+/* ==================== LISTA DE EVENIMENTE ==================== */
+
+.adm-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.adm-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    transition: 0.25s;
+}
+
+.adm-list li:hover {
+    border-color: var(--venom-dim);
+    background: rgba(143, 239, 59, 0.04);
+}
+
+.adm-list li > div:first-child {
+    display: grid;
+    gap: 4px;
+}
+
+.adm-list b {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ash);
+}
+
+.adm-list span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--venom-dim);
+}
+
+.adm-list .adm-btn {
+    padding: 10px 18px;
+    font-size: 12px;
+}
+
+/* ==================== MOBIL ==================== */
+
+@media (max-width: 640px) {
+    .adm {
+        padding: 36px 14px 72px;
+    }
+
+    .adm-card {
+        padding: 20px;
+    }
+
+    .adm-row,
+    .adm-row.three {
+        grid-template-columns: 1fr;
+    }
+}
+ 

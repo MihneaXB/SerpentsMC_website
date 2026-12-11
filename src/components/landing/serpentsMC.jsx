@@ -405,13 +405,16 @@ function SerpentsMC() {
 
                     <div className="events-cta">
                         <span className="eyebrow">Arhivă</span>
-                        <h3>Evenimente trecute</h3>
+                        <h3>Evenimente</h3>
                         <p>
                             Fiecare ride-out, petrecere sau strângere lasă urme. Aruncă
                             un ochi peste tot ce a făcut clubul până acum.
                         </p>
-                        <button className="btn" onClick={() => navigate('/events')}>
-                            Vezi evenimentele →
+                        <button className="btn" onClick={() => navigate('/nextEvents')}>
+                            Urmatorul eveniment →
+                        </button>
+                        <button className="btn" onClick={() => navigate('/pastEvents')}>
+                            Evenimente trecute →
                         </button>
                     </div>
                 </div>

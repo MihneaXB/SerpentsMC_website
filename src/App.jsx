@@ -5,6 +5,8 @@ import GunShop from './pages/gunShop.jsx'
 import RentTequila from './pages/rentTequila.jsx'
 import EventsSerpents from './pages/eventsSerpents.jsx'
 import AngajareGun from './pages/angajareGun.jsx'
+import AdminEvents from './pages/eventAdd.jsx'
+import NextEventsPage from './pages/nextEventsPage.jsx'
 
 function App() {
   return (
@@ -13,8 +15,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path='/gun-shop' element={<GunShop />} />
             <Route path='/inchiriaza' element={<RentTequila />} />
-            <Route path='/events' element={<EventsSerpents />} />
+            <Route path='/pastEvents' element={<EventsSerpents />} />
             <Route path='/angajare' element={<AngajareGun />} />
+            <Route path='/admin-events' element={<AdminEvents />} />
+            <Route path='/nextEvents' element ={<NextEventsPage />} />
         </Routes>
       </BrowserRouter>
   )

@@ -1,4 +1,8 @@
-import {useNavigate} from 'react-router-dom'
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import NextEvent, { eventEnd } from "./nextEvent";
+import { fetchEvents } from "../lib/events";
+import { TZ } from "../lib/tz";
 import "./eventsSerpents.css";
 
 const EVENTS = [
@@ -241,6 +245,14 @@ const EVENTS = [
     },
 ];
 
+const cardFromApi = (e) => ({
+    ...e,
+    date: new Date(e.startsAt)
+        .toLocaleDateString("ro-RO", { timeZone: TZ, day: "2-digit", month: "long", year: "numeric" })
+        .replace(/\s(\p{Ll})/u, (_, c) => ` ${c.toUpperCase()}`),
+    gallery: [],
+});
+
 function EventCard({ event }) {
     const navigate = useNavigate();
     const isExternal = /^https?:\/\//.test(event.link ?? "");
@@ -294,6 +306,22 @@ function EventCard({ event }) {
 }
 
 export default function EventsSerpents() {
+    const [added, setAdded] = useState([]);
+
+    useEffect(() => {
+        fetchEvents().then(setAdded).catch(() => {});
+    }, []);
+
+    const now = Date.now();
+
+    const upcoming = added.filter((e) => eventEnd(e) > now);
+    const [nextEvent = null, ...others] = upcoming;
+
+    const pastEvents = [
+        ...EVENTS,
+        ...added.filter((e) => eventEnd(e) <= now).map(cardFromApi),
+    ];
+
     return (
         <section className="events-page">
             <div className="events-main">
@@ -313,7 +341,7 @@ export default function EventsSerpents() {
                 </div>
 
                 <div className="events-grid">
-                    {EVENTS.map((event) => (
+                    {pastEvents.map((event) => (
                         <EventCard key={event.id} event={event} />
                     ))}
                 </div>
