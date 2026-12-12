@@ -18,13 +18,7 @@ const PRODUCTS = [
     { id: 'p7', cat: 'arme', label: 'Bata Metalica', price: 10000, license: false, src: '/shop/bata.png' },
     { id: 'p8', cat: 'haine', label: 'BeanieX Helmet Black', price: 5000, license: false, src: '/shop/casca.png' },
     { id: 'p9', cat: 'haine', label: 'Black Balaclava', price: 480, license: false, src: '/shop/balaclava.png' },
-    { id: 'p10', cat: 'haine', label: 'Heavy Vest', price: 3800, license: false, src: '/shop/vesta.png' },
-    { id: 'p11', cat: 'haine', label: 'Manusa Atacant Neagra', price: 13800, license: false, src: '/shop/manusa_atacant.png' },
-    { id: 'p12', cat: 'haine', label: 'Manusa Atacant Alba', price: 13800, license: false, src: '/shop/manusa_jefuitor.png' },
     { id: 'p13', cat: 'haine', label: 'Geaca Ploaie', price: 680, license: false, src: '/shop/geaca.png' },
-    { id: 'p14', cat: 'haine', label: 'Bluza Scafandru', price: 1099, license: false, src: '/shop/top_scafandru.png' },
-    { id: 'p15', cat: 'haine', label: 'Pantaloni Scafandru', price: 1099, license: false, src: '/shop/bottom_scafandru.png' },
-    { id: 'p16', cat: 'haine', label: 'Papuci Scafandru', price: 1500, license: false, src: '/shop/labe_scafandru.png' },
     { id: 'p17', cat: 'haine', label: 'Bocanci', price: 8500, license: false, src: '/shop/bocanci.png' },
 ]
 
