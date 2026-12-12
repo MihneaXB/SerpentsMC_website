@@ -114,8 +114,12 @@ function GunShop() {
             })
             if (!res.ok) throw new Error()
             setSubmitted(true)
-        } catch {
-            setErrors({ cart: 'Comanda nu a putut fi trimisă. Încearcă din nou.' })
+        // } catch {
+        //     setErrors({ cart: 'Comanda nu a putut fi trimisă. Încearcă din nou.' })
+        // }
+        } catch (e) {
+            console.error('Eroare fetch bot:', e, '| BOT_URL =', process.env.BOT_URL)
+            res.status(502).json({ error: 'Nu m-am putut conecta la bot' })
         }
     }
 
