@@ -89,7 +89,7 @@ function GunShop() {
         if (!cart.length) next.cart = 'Adauga cel putin un produs in cos'
         if (!nume.trim()) next.nume = 'Introdu numele tau'
         if (!telefon.replace(/\D/g, '')) next.telefon = 'Introdu un numar de telefon'
-        if (!/^\d{4,8}$/.test(iban)) next.iban = 'IBAN-ul trebuie sa aiba 4 sau 5 cifre'
+        if (!/^\d{1,8}$/.test(iban)) next.iban = 'IBAN-ul'
 
         setErrors(next)
         return Object.keys(next).length === 0
@@ -327,7 +327,7 @@ function GunShop() {
                             <input
                                 type="text"
                                 inputMode="numeric"
-                                maxLength={5}
+                                maxLength={8}
                                 value={iban}
                                 onChange={(e) => setIban(e.target.value.replace(/\D/g, ''))}
                                 placeholder="xxxx"
