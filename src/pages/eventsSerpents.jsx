@@ -5,6 +5,9 @@ import { fetchEvents } from "../lib/events";
 import { TZ } from "../lib/tz";
 import "./eventsSerpents.css";
 
+const EVENTS = [
+];
+
 const cardFromApi = (e) => ({
     ...e,
     date: new Date(e.startsAt)
