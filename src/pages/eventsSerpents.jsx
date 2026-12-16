@@ -13,7 +13,7 @@ const cardFromApi = (e) => ({
     date: new Date(e.startsAt)
         .toLocaleDateString("ro-RO", { timeZone: TZ, day: "2-digit", month: "long", year: "numeric" })
         .replace(/\s(\p{Ll})/u, (_, c) => ` ${c.toUpperCase()}`),
-    gallery: [],
+    gallery: e.gallery ?? [],
 });
 
 function EventCard({ event }) {
@@ -45,7 +45,7 @@ function EventCard({ event }) {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            {event.linkLabel ?? "Vezi detalii"} →
+                            {event.linkLabel || "Vezi detalii"} →
                         </a>
                     ) : (
                         <button
@@ -53,13 +53,13 @@ function EventCard({ event }) {
                             className="event-link"
                             onClick={() => navigate(event.link)}
                         >
-                            {event.linkLabel ?? "Vezi detalii"} →
+                            {event.linkLabel || "Vezi detalii"} →
                         </button>
                     )
                 )}
 
                 <div className="event-gallery">
-                    {event.gallery.map((src, i) => (
+                    {(event.gallery ?? []).map((src, i) => (
                         <img key={i} src={src} alt={`${event.title} - poza ${i + 1}`} />
                     ))}
                 </div>

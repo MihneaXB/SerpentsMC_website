@@ -62,6 +62,8 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data')
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads')
 const DB_FILE = path.join(DATA_DIR, 'events.json')
 
+const MAX_UPLOAD_MB = 20
+
 fs.mkdirSync(UPLOAD_DIR, { recursive: true })
 
 const readEvents = () => {
@@ -103,7 +105,12 @@ const admin = [adminLimiter, requireAdmin]
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const strList = (v) => (Array.isArray(v) ? v.map((x) => str(x, 300)).filter(Boolean).slice(0, 50) : [])
-const localImage = (v) => (/^\/uploads\/[\w.-]+$/.test(str(v, 300)) ? str(v, 300) : '')
+
+// Acceptă căi locale (ex. /uploads/x.jpg sau /events/blindbox/1.jpg), fără "..".
+const localImage = (v) => {
+    const s = str(v, 300)
+    return /^\/[\w./-]+$/.test(s) && !s.includes('..') ? s : ''
+}
 
 const httpUrl = (v) => {
     const s = str(v, 500)
@@ -137,6 +144,9 @@ function cleanEvent(id, b = {}) {
         description: str(b.description, 5000),
         poster,
         mapImage: localImage(b.mapImage),
+        gallery: Array.isArray(b.gallery)
+            ? b.gallery.map(localImage).filter(Boolean).slice(0, 30)
+            : [],
         link: httpUrl(b.link),
         linkLabel: str(b.linkLabel, 80),
         program: Array.isArray(b.program)
@@ -159,7 +169,7 @@ const upload = multer({
         filename: (_req, file, cb) =>
             cb(null, `${Date.now()}-${crypto.randomBytes(5).toString('hex')}${EXT[file.mimetype]}`),
     }),
-    limits: { fileSize: 20 * 1024 * 1024, files: 1 },
+    limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024, files: 1 },
     fileFilter: (_req, file, cb) => cb(null, Boolean(EXT[file.mimetype])),
 })
 
@@ -202,20 +212,13 @@ app.post('/api/upload', ...admin, upload.single('file'), (req, res) => {
     res.json({ url: `/uploads/${req.file.filename}` })
 })
 
-// app.use((err, _req, res, next) => {
-//     if (err instanceof multer.MulterError) {
-//         return res.status(400).json({
-//             error: err.code === 'LIMIT_FILE_SIZE' ? 'Imaginea are peste 5 MB.' : 'Încărcare eșuată.',
-//         })
-//     }
-//
-//     next(err)
-// })
-
 app.use((err, _req, res, next) => {
     if (err instanceof multer.MulterError) {
         return res.status(400).json({
-            error: err.code === 'LIMIT_FILE_SIZE' ? 'Imaginea are peste 5 MB.' : 'Încărcare eșuată.',
+            error:
+                err.code === 'LIMIT_FILE_SIZE'
+                    ? `Imaginea are peste ${MAX_UPLOAD_MB} MB.`
+                    : 'Încărcare eșuată.',
         })
     }
 
@@ -226,8 +229,8 @@ app.use((err, _req, res, next) => {
     next(err)
 })
 
-
 app.use(express.static(path.join(__dirname, 'dist')))
 app.use((req, res) => res.sendFile(path.join(__dirname, 'dist', 'index.html')))
 
 app.listen(3001, '127.0.0.1', () => console.log('Server pe http://127.0.0.1:3001'))
+ 
