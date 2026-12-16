@@ -202,11 +202,25 @@ app.post('/api/upload', ...admin, upload.single('file'), (req, res) => {
     res.json({ url: `/uploads/${req.file.filename}` })
 })
 
+// app.use((err, _req, res, next) => {
+//     if (err instanceof multer.MulterError) {
+//         return res.status(400).json({
+//             error: err.code === 'LIMIT_FILE_SIZE' ? 'Imaginea are peste 5 MB.' : 'Încărcare eșuată.',
+//         })
+//     }
+//
+//     next(err)
+// })
+
 app.use((err, _req, res, next) => {
     if (err instanceof multer.MulterError) {
         return res.status(400).json({
             error: err.code === 'LIMIT_FILE_SIZE' ? 'Imaginea are peste 5 MB.' : 'Încărcare eșuată.',
         })
+    }
+
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ error: 'Cererea este prea mare.' })
     }
 
     next(err)

@@ -69,7 +69,6 @@ function legacyToEvent(legacy) {
     return {
         id: String(legacy.id).replace(/_/g, "-"),
         title: (legacy.title ?? "").trim(),
-        // ora reală nu era salvată: o punem provizoriu la 20:00, o corectezi la „Modifică"
         startsAt: bucharestToIso(`${m[3]}-${pad2(month)}-${pad2(Number(m[1]))}T20:00`),
         endsAt: null,
         location: (legacy.location ?? "").trim(),
@@ -125,7 +124,6 @@ async function copyStaticImage(key, url, cache, maxMb = MAX_FILE_MB) {
     const res = await fetch(url);
     const blob = res.ok ? await res.blob() : null;
 
-    // dacă fișierul lipsește, site-ul poate răspunde cu pagina principală (text/html)
     if (!blob || !blob.type.startsWith("image/")) {
         throw new Error(`imaginea ${url} nu există pe site`);
     }
@@ -201,8 +199,8 @@ function Panel({ adminKey }) {
     const [editingId, setEditingId] = useState(null);
     const [posterFile, setPosterFile] = useState(null);
     const [mapFile, setMapFile] = useState(null);
-    const [galleryUrls, setGalleryUrls] = useState([]);   // poze deja salvate
-    const [galleryFiles, setGalleryFiles] = useState([]); // poze noi, de încărcat
+    const [galleryUrls, setGalleryUrls] = useState([]);
+    const [galleryFiles, setGalleryFiles] = useState([]);
     const [busy, setBusy] = useState(false);
     const [progress, setProgress] = useState("");
     const [error, setError] = useState("");
@@ -450,7 +448,6 @@ function Panel({ adminKey }) {
                 try {
                     localStorage.setItem(LEGACY_FLAG, "1");
                 } catch {
-                    // ignorăm
                 }
 
                 setLegacyDone(true);
