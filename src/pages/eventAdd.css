@@ -338,4 +338,93 @@ p.adm-card {
         grid-template-columns: 1fr;
     }
 }
- 
+
+.adm .adm-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.adm .adm-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.adm .adm-thumb {
+    position: relative;
+
+    width: 110px;
+    height: 80px;
+
+    border: 1px solid rgba(143, 239, 59, 0.25);
+
+    overflow: hidden;
+}
+
+.adm .adm-thumb.new {
+    outline: 2px solid #8FEF3B;
+    outline-offset: -2px;
+}
+
+.adm .adm-thumb img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.adm .adm-thumb button {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+
+    width: 22px;
+    height: 22px;
+
+    padding: 0;
+
+    border: 0;
+
+    font-size: 16px;
+    line-height: 1;
+
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+
+    cursor: pointer;
+}
+
+.adm .adm-thumb button:hover {
+    background: #b3261e;
+}
+
+.adm .adm-progress {
+    margin: 0;
+
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.adm .adm-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.adm .adm-thumb.large {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+.adm .adm-thumb.large a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
