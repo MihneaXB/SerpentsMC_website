@@ -5,8 +5,8 @@ import { bucharestToIso, isoToBucharest, TZ } from "../lib/tz";
 import { LEGACY_EVENTS } from "../lib/legacyEvents";
 import "./eventAdd.css";
 
-const MAX_FILE_MB = 5;          // afiș și hartă
-const MAX_GALLERY_FILE_MB = 15; // poze din timpul evenimentului
+const MAX_FILE_MB = 15;
+const MAX_GALLERY_FILE_MB = 20;
 const MAX_GALLERY = 12;
 const LEGACY_FLAG = "serpents-legacy-events-imported";
 
@@ -32,7 +32,6 @@ const lines = (text) =>
         .map((l) => l.trim())
         .filter(Boolean);
 
-// "18:00 | Primire" sau "18:00 Primire"
 const parseProgram = (text) =>
     lines(text).map((line) => {
         const m = line.match(/^(\d{1,2}[:.]\d{2})\s*[|\-–]?\s*(.+)$/);
@@ -50,8 +49,6 @@ const slugify = (s) =>
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
 
-// ---------- evenimentele vechi, scrise în cod ----------
-
 const MONTHS = {
     ianuarie: 1, februarie: 2, martie: 3, aprilie: 4, mai: 5, iunie: 6,
     iulie: 7, august: 8, septembrie: 9, octombrie: 10, noiembrie: 11, decembrie: 12,
@@ -61,7 +58,6 @@ const pad2 = (n) => String(n).padStart(2, "0");
 
 const stripDiacritics = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-// transformă un eveniment vechi ("date": "14 Iunie 2026") în formatul din admin
 function legacyToEvent(legacy) {
     const m = stripDiacritics(String(legacy.date ?? "").toLowerCase()).match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
     const month = m && MONTHS[m[2]];
@@ -117,7 +113,6 @@ async function uploadImage(key, file, maxMb = MAX_FILE_MB) {
     return url;
 }
 
-// copiază o imagine veche din public/eventsIMG pe server, ca să fie tratată ca una încărcată din admin
 async function copyStaticImage(key, url, cache, maxMb = MAX_FILE_MB) {
     if (!url || !url.startsWith("/eventsIMG/")) {
         return url;
@@ -143,7 +138,6 @@ async function copyStaticImage(key, url, cache, maxMb = MAX_FILE_MB) {
     return uploaded;
 }
 
-// miniatură pentru o poză nouă, încă neîncărcată pe server
 function NewThumb({ file, onRemove }) {
     const [url, setUrl] = useState("");
 
@@ -165,7 +159,6 @@ function NewThumb({ file, onRemove }) {
     );
 }
 
-// previzualizare pentru afiș / hartă: imaginea salvată deja sau fișierul nou ales
 function ImagePreview({ url, file }) {
     const [objectUrl, setObjectUrl] = useState("");
 
@@ -201,8 +194,6 @@ function ImagePreview({ url, file }) {
         </div>
     );
 }
-
-// ---------- panou ----------
 
 function Panel({ adminKey }) {
     const [events, setEvents] = useState([]);
@@ -277,12 +268,10 @@ function Panel({ adminKey }) {
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ---------- galerie ----------
-
     function addGalleryFiles(e) {
         const picked = Array.from(e.target.files ?? []);
 
-        e.target.value = ""; // permite alegerea ulterioară a aceluiași fișier
+        e.target.value = "";
 
         if (!picked.length) {
             return;
@@ -333,7 +322,6 @@ function Panel({ adminKey }) {
             const poster = posterFile ? await uploadImage(adminKey, posterFile) : form.poster;
             const mapImage = mapFile ? await uploadImage(adminKey, mapFile) : form.mapImage;
 
-            // pozele noi se încarcă pe rând; cele vechi rămân la început
             const uploaded = [];
 
             for (let i = 0; i < galleryFiles.length; i++) {
@@ -393,8 +381,6 @@ function Panel({ adminKey }) {
         reload();
     }
 
-    // ---------- import evenimente vechi ----------
-
     const pendingLegacy = LEGACY_EVENTS
         .map(legacyToEvent)
         .filter((ev) => ev && !events.some((existing) => existing.id === ev.id));
@@ -417,7 +403,6 @@ function Panel({ adminKey }) {
 
         try {
             for (const ev of list) {
-                // verificăm local, ca să știm exact ce lipsește și la ce eveniment
                 const missing = !ev.title
                     ? "titlul"
                     : !ev.poster
@@ -438,7 +423,6 @@ function Panel({ adminKey }) {
 
                     const poster = await copyStaticImage(adminKey, ev.poster, imageCache);
 
-                    // pozele lipsă din galerie nu opresc importul, doar se omit
                     const gallery = [];
 
                     for (const photo of ev.gallery ?? []) {
@@ -719,8 +703,6 @@ function Panel({ adminKey }) {
         </main>
     );
 }
-
-// ---------- pagina (acces doar cu link secret: /admin-evenimente?k=CHEIA) ----------
 
 export default function AdminEvents() {
     const [params] = useSearchParams();
