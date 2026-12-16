@@ -159,7 +159,7 @@ const upload = multer({
         filename: (_req, file, cb) =>
             cb(null, `${Date.now()}-${crypto.randomBytes(5).toString('hex')}${EXT[file.mimetype]}`),
     }),
-    limits: { fileSize: 15 * 1024 * 1024, files: 1 },
+    limits: { fileSize: 20 * 1024 * 1024, files: 1 },
     fileFilter: (_req, file, cb) => cb(null, Boolean(EXT[file.mimetype])),
 })
 
