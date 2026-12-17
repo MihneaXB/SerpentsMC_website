@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import "./christmasTheme.css";
 
 const SNOW_KEY = "serpents-xmas-snow-v2";
-const GREETING_KEY = "serpents-xmas-greeting";
 
 function isSeason() {
     const override = new URLSearchParams(window.location.search).get("xmas");
@@ -19,7 +18,6 @@ function isSeason() {
 
     return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
 }
-
 
 function Snow() {
     const canvasRef = useRef(null);
@@ -123,18 +121,14 @@ export default function ChristmasTheme() {
                 return saved === "on";
             }
         } catch {
+
         }
+
 
         return true;
     });
 
-    const [greeting, setGreeting] = useState(() => {
-        try {
-            return sessionStorage.getItem(GREETING_KEY) !== "1";
-        } catch {
-            return true;
-        }
-    });
+    const [greeting, setGreeting] = useState(true);
 
     useEffect(() => {
         if (!active) {
@@ -146,14 +140,7 @@ export default function ChristmasTheme() {
         return () => document.documentElement.classList.remove("xmas");
     }, [active]);
 
-    const dismissGreeting = () => {
-        setGreeting(false);
-
-        try {
-            sessionStorage.setItem(GREETING_KEY, "1");
-        } catch {
-        }
-    };
+    const dismissGreeting = () => setGreeting(false);
 
     useEffect(() => {
         if (!active || !greeting) {
