@@ -1,3 +1,5 @@
+/* Imagine mărită (lightbox) pentru pagina de evenimente. */
+
 .events-page .event-poster img,
 .events-page .event-gallery img {
     cursor: zoom-in;
@@ -12,7 +14,7 @@
 .lb {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 1050;
 
     display: flex;
     align-items: center;
@@ -127,3 +129,4 @@
         right: 8px;
     }
 }
+ 
