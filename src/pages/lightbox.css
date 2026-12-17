@@ -1,0 +1,129 @@
+.events-page .event-poster img,
+.events-page .event-gallery img {
+    cursor: zoom-in;
+}
+
+.events-page .event-gallery img:focus-visible,
+.events-page .event-poster img:focus-visible {
+    outline: 2px solid #8FEF3B;
+    outline-offset: 2px;
+}
+
+.lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(5, 8, 5, 0.92);
+}
+
+.lb-figure {
+    margin: 0;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.lb-figure img {
+    display: block;
+
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+
+    object-fit: contain;
+
+    border: 1px solid rgba(143, 239, 59, 0.25);
+    box-shadow: 0 0 40px rgba(143, 239, 59, 0.12);
+}
+
+.lb-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: #d4d8c8;
+}
+
+.lb-btn {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    line-height: 1;
+
+    color: #8FEF3B;
+    background: rgba(10, 12, 9, 0.85);
+
+    border: 1px solid #3d5c22;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.lb-btn:hover,
+.lb-btn:focus-visible {
+    background: rgba(143, 239, 59, 0.15);
+    outline: none;
+}
+
+.lb-close {
+    top: 16px;
+    right: 16px;
+}
+
+.lb-prev,
+.lb-next {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lb-prev {
+    left: 16px;
+}
+
+.lb-next {
+    right: 16px;
+}
+
+@media (max-width: 700px) {
+    .lb {
+        padding: 12px;
+    }
+
+    .lb-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .lb-prev {
+        left: 8px;
+    }
+
+    .lb-next {
+        right: 8px;
+    }
+}

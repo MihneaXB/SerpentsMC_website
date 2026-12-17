@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import NextEvent, { eventEnd } from "./nextEvent";
 import { fetchEvents } from "../lib/events";
 import { TZ } from "../lib/tz";
 import "./eventsSerpents.css";
+import "./lightbox.css";
 
 const EVENTS = [
 ];
@@ -16,14 +18,117 @@ const cardFromApi = (e) => ({
     gallery: e.gallery ?? [],
 });
 
-function EventCard({ event }) {
+// momentul de start, folosit la sortare (evenimentele fără startsAt ajung la sfârșit)
+const startOf = (e) => (e.startsAt ? Date.parse(e.startsAt) : 0);
+
+// ---------- imagine mărită (lightbox) ----------
+
+function Lightbox({ images, index, title, onClose, onChange }) {
+    const total = images.length;
+
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === "Escape") {
+                onClose();
+            } else if (e.key === "ArrowRight") {
+                onChange((index + 1) % total);
+            } else if (e.key === "ArrowLeft") {
+                onChange((index - 1 + total) % total);
+            }
+        };
+
+        const previousOverflow = document.body.style.overflow;
+
+        window.addEventListener("keydown", onKey);
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [index, total, onClose, onChange]);
+
+    return createPortal(
+        <div
+            className="lb"
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                    onClose();
+                }
+            }}
+        >
+            <button type="button" className="lb-btn lb-close" onClick={onClose} aria-label="Închide" autoFocus>
+                ×
+            </button>
+
+            {total > 1 && (
+                <button
+                    type="button"
+                    className="lb-btn lb-prev"
+                    onClick={() => onChange((index - 1 + total) % total)}
+                    aria-label="Poza anterioară"
+                >
+                    ‹
+                </button>
+            )}
+
+            <figure className="lb-figure">
+                <img src={images[index]} alt={`${title} - imagine ${index + 1}`} />
+
+                <figcaption className="lb-caption">
+                    {title}
+                    {total > 1 && ` · ${index + 1} / ${total}`}
+                </figcaption>
+            </figure>
+
+            {total > 1 && (
+                <button
+                    type="button"
+                    className="lb-btn lb-next"
+                    onClick={() => onChange((index + 1) % total)}
+                    aria-label="Poza următoare"
+                >
+                    ›
+                </button>
+            )}
+        </div>,
+        document.body
+    );
+}
+
+// ---------- card ----------
+
+function EventCard({ event, onOpen }) {
     const navigate = useNavigate();
     const isExternal = /^https?:\/\//.test(event.link ?? "");
+
+    // afișul e prima imagine, urmat de pozele din eveniment
+    const images = [event.poster, ...(event.gallery ?? [])].filter(Boolean);
+    const galleryOffset = event.poster ? 1 : 0;
+
+    const activate = (handler) => ({
+        role: "button",
+        tabIndex: 0,
+        onClick: handler,
+        onKeyDown: (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handler();
+            }
+        },
+    });
 
     return (
         <article className="event-card">
             <div className="event-poster">
-                <img src={event.poster} alt={`Afiș ${event.title}`} />
+                <img
+                    src={event.poster}
+                    alt={`Afiș ${event.title}`}
+                    {...activate(() => onOpen(images, 0, event.title))}
+                />
             </div>
 
             <div className="event-caption">
@@ -58,9 +163,24 @@ function EventCard({ event }) {
                     )
                 )}
 
+                {event.poster && (
+                    <button
+                        type="button"
+                        className="event-link"
+                        onClick={() => onOpen(images, 0, event.title)}
+                    >
+                        Mărește afișul →
+                    </button>
+                )}
+
                 <div className="event-gallery">
                     {(event.gallery ?? []).map((src, i) => (
-                        <img key={i} src={src} alt={`${event.title} - poza ${i + 1}`} />
+                        <img
+                            key={i}
+                            src={src}
+                            alt={`${event.title} - poza ${i + 1}`}
+                            {...activate(() => onOpen(images, i + galleryOffset, event.title))}
+                        />
                     ))}
                 </div>
             </div>
@@ -70,20 +190,34 @@ function EventCard({ event }) {
 
 export default function EventsSerpents() {
     const [added, setAdded] = useState([]);
+    const [lightbox, setLightbox] = useState(null); // { images, index, title }
 
     useEffect(() => {
         fetchEvents().then(setAdded).catch(() => {});
     }, []);
+
+    const openLightbox = useCallback(
+        (images, index, title) => setLightbox({ images, index, title }),
+        []
+    );
+
+    const closeLightbox = useCallback(() => setLightbox(null), []);
+
+    const changeLightbox = useCallback(
+        (index) => setLightbox((current) => (current ? { ...current, index } : current)),
+        []
+    );
 
     const now = Date.now();
 
     const upcoming = added.filter((e) => eventEnd(e) > now);
     const [nextEvent = null, ...others] = upcoming;
 
+    // cele mai recente primele
     const pastEvents = [
         ...EVENTS,
         ...added.filter((e) => eventEnd(e) <= now).map(cardFromApi),
-    ];
+    ].sort((a, b) => startOf(b) - startOf(a));
 
     return (
         <section className="events-page">
@@ -105,7 +239,7 @@ export default function EventsSerpents() {
 
                 <div className="events-grid">
                     {pastEvents.map((event) => (
-                        <EventCard key={event.id} event={event} />
+                        <EventCard key={event.id} event={event} onOpen={openLightbox} />
                     ))}
                 </div>
             </div>
@@ -129,6 +263,16 @@ export default function EventsSerpents() {
                     </div>
                 </div>
             </footer>
+
+            {lightbox && (
+                <Lightbox
+                    images={lightbox.images}
+                    index={lightbox.index}
+                    title={lightbox.title}
+                    onClose={closeLightbox}
+                    onChange={changeLightbox}
+                />
+            )}
         </section>
     );
 }

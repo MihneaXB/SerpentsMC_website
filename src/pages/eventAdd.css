@@ -29,7 +29,6 @@
     box-sizing: border-box;
 }
 
-/* fundalul acoperă toată pagina, nu doar coloana */
 .adm::before {
     content: "";
     position: fixed;
